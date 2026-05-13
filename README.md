@@ -64,11 +64,11 @@ npm run dev
 
 ## Demo users (after `seed-users`)
 
-| Username   | Password       | Role        | Notes |
-|-----------|----------------|-------------|--------|
-| `admin`   | `admin123`     | `admin`     | Run agents/train; full API access. |
+| Username    | Password        | Role        | Notes |
+|------------|-----------------|-------------|--------|
+| `admin`    | `admin123`      | `admin`     | Run agents/train; full API access. |
 | `scheduler` | `scheduler123` | `scheduler` | Operational views + reminders. |
-| `analyst` | `analyst123`   | `analyst`   | Analytics + simulations; no reminder API. |
+| `analyst`  | `analyst123`    | `analyst`   | Analytics + simulations; no reminder API. |
 
 ---
 
