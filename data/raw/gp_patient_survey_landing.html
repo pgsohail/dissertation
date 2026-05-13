@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nav-layout="horizontal" data-theme-mode="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-99CT3KJ0JX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-99CT3KJ0JX');
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="Description" content="See how your GP practice is doing: explore the results of The GP Patient Survey, an independent patient experience survey run by Ipsos on behalf of NHS England. ">
+    <meta name="Author" content="GP Patient Survey">
+    <meta name="keywords" content="GP search,GP finder,NHS GP,GP practice,GP rating,GP survey,GP experience,patient experience">
+
+    <title>GP Patient Survey</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <!-- Main Theme Js -->
+    <script src="/assets/js/main.js"></script>
+
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.css" rel="stylesheet">
+
+    <!-- Simplebar Css -->
+    <link href="/assets/libs/simplebar/simplebar.min.css" rel="stylesheet">
+
+    
+
+    <!-- Bootstrap Css -->
+    <link id="style" href="/assets/libs/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Style Css -->
+    <link href="/assets/css/styles.css" rel="stylesheet">
+
+    <!-- Site Css -->
+    <link href="/css/site.css" rel="stylesheet">
+
+    <link href="/css/select2.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div b-goe6xmhgsy id="loader">
+        <img b-goe6xmhgsy src="/assets/images/media/loader.svg" alt="">
+    </div>
+
+    <div b-goe6xmhgsy class="page">
+
+        <header class="app-header">
+    <div class="main-header-container container-fluid wrapper">
+        <div class="header-content-left">
+            <div class="header-element">
+                <a href="/" class="p-3">
+                    <img src="/assets/images/brand-logos/gpps-logo.png" />
+                </a>
+            </div>
+            <div class="header-element">
+            </div>
+        </div>
+        <div class="header-content-right">
+            <div class="header-element border-right-faint border-left-faint">
+                <a href="/about" class="header-link text-white p-3 fs-20 text-center">About</a>
+            </div>
+            <div class="header-element border-right-faint">
+                <a href="/contact" class="header-link text-white p-3 fs-20 text-center">Contact us</a>
+            </div>
+            <div class="header-element border-right-faint">
+                <a href="/received-survey" class="header-link text-white p-3 fs-20 text-center">Received a survey?</a>
+            </div>
+            <div class="header-element">
+                <a href="https://www.england.nhs.uk/" target="_blank" class="p-3">
+                    <img class="top-logo" src="/assets/images/brand-logos/nhs-logo.jpg" height="100%" />
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+        
+
+<div class="page-header-breadcrumb d-md-flex d-block align-items-center justify-content-center">
+    <div class="width-wrapper pt-3rem" style="overflow:visible">
+            <h1 class="text-center text-white mb-4">
+                See how your GP practice is doing<br />
+                or compare practices
+            </h1>
+
+            <div class="bg-nhs-blue-3 rounded p-4">
+                <ul class="nav nav-tabs tab-style-1 d-sm-flex d-block mb-3" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active h4-fs practice-search-type" aria-current="page" href="#practice" aria-selected="true" role="tab" data-bs-toggle="tab" data-bs-target="#practice">Search by practice</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link h4-fs practice-search-type" aria-current="page" href="#postcode" aria-selected="false" role="tab" data-bs-toggle="tab" data-bs-target="#postcode">Search by postcode</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link h4-fs practice-search-type" aria-current="page" href="#code" aria-selected="false" role="tab" data-bs-toggle="tab" data-bs-target="#code">Search by practice code</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="practice" role="tabpanel">
+                        <div class="d-flex flex-column">
+                            <div class="d-flex">
+                                <div class="position-relative flex-grow-1">
+                                    <input type="text"
+                                           class="form-control form-control-lg lg-txt-box h4-fs practice-name"
+                                           placeholder="Enter a practice name"
+                                           oninput="searchHierarchy(16, this, 'PRACTICE', 'NAME')" />
+                                    <div class="suggestion-dropdown d-none position-absolute w-100 bg-white border rounded mt-1"></div>
+                                    <div class="loading-indicator">
+                                        <div class="spinner"></div>
+                                        <span>Searching practices...</span>
+                                    </div>
+                                </div>
+                            <button class="btn btn-success d-flex align-items-center justify-content-center gap-1 btn-lg ms-2 lg-btn" onclick="submitHierarchyForPracticeSearch(16,'PRACTICE', 'NAME')">GO <i class="bx bx-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="postcode" role="tabpanel">
+                        <div class="d-flex flex-column">
+                            <div class="d-flex">
+                                <div class="position-relative flex-grow-1">
+                                    <input type="text"
+                                           class="form-control form-control-lg lg-txt-box h4-fs practice-postcode"
+                                           placeholder="Enter a postcode"
+                                       oninput="searchHierarchy(16, this, 'PRACTICE', 'POSTCODE')" />
+                                    <div class="suggestion-dropdown d-none position-absolute w-100 bg-white border rounded mt-1"></div>
+                                </div>
+                            <button class="btn btn-success d-flex align-items-center justify-content-center gap-1 btn-lg ms-2 lg-btn" onclick="submitHierarchyForPracticeSearch(16,'PRACTICE', 'POSTCODE')">GO <i class="bx bx-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="code" role="tabpanel">
+                        <div class="d-flex flex-column">
+                            <div class="d-flex">
+                                <div class="position-relative flex-grow-1">
+                                    <input type="text"
+                                           class="form-control form-control-lg lg-txt-box h4-fs practice-code"
+                                           placeholder="Enter a practice code"
+                                       oninput="searchHierarchy(16, this, 'PRACTICE', 'CODE')" />
+                                    <div class="suggestion-dropdown d-none position-absolute w-100 bg-white border rounded mt-1"></div>
+                                </div>
+                            <button class="btn btn-success d-flex align-items-center justify-content-center gap-1 btn-lg ms-2 lg-btn" onclick="submitHierarchyForPracticeSearch(16,'PRACTICE', 'CODE')">GO <i class="bx bx-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+<div class="main-content app-content">
+    <div class="container-fluid container-sm">
+        <div class="card custom-card d-none box-shadow-none" id="not-found-search">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>Search results for: <span id="not-found-search-term"></span></h3>
+                </div>
+            </div>
+            <div class="card-body practice-search-results"></div>
+        </div>
+    </div>
+    <div class="text-center nhs-blue-1 alert" style="margin-top: -3px;">
+        
+<div>
+The survey is now closed and results will be published in the summer</div>
+    </div>
+    <div class="container-fluid container-sm">
+        <div class="text-center mt-4">
+            
+<div>
+<div class="row g-4 mb-4 wrapper">
+<div class="col-md-4 text-center p-4 border-end"><a href="/surveysandreports"><img alt="Document icon representing reports" class="img-fluid" height="112" src="/assets/images/misc/reports%402x-2f7690c64d0bff61b099c34712935ecf.png" width="116" /> </a>
+<h5 class="pt-2" style="font-weight:200">Find survey data and materials</h5>
+
+<p style="min-height: 72px;">Get past and present survey data spreadsheets, reports and survey materials.</p>
+<a class="btn btn-success fw-bold" href="/surveysandreports">Latest results</a></div>
+
+<div class="col-md-4 text-center p-4 border-end"><a href="https://analysistool.gp-patient.co.uk/analysistool"><img alt="Magnifying glass icon representing analysis" class="img-fluid" height="112" src="/assets/images/misc/analyse%402x-2dec9d29e230b1e1c06bc4be26f783c3.png" width="162" /> </a>
+
+<h5 class="pt-2" style="font-weight:200; min-height: 55px;">Analyse the results</h5>
+
+<p style="min-height: 72px;">Use the analysis tool to look at the survey results in more detail.</p>
+<a class="btn btn-success fw-bold" href="https://analysistool.gp-patient.co.uk/analysistool">Analysis tool</a></div>
+
+<div class="col-md-4 text-center p-4"><a href="/received-survey"><img alt="Envelope icon representing survey" class="img-fluid" height="112" src="/assets/images/misc/survey-mail%402x-54862613657f09fabe2b14ee3a251210.png" width="107" /> </a>
+
+<h5 class="pt-2" style="font-weight:200; min-height: 55px;">Received a survey?</h5>
+
+<p style="min-height: 72px;">Have you received a GP Patient Survey in the post? <a href="/received-survey">Complete the survey online (when open)</a></p>
+<a class="btn btn-success fw-bold" href="/received-survey">Received a survey?</a></div>
+</div>
+</div>
+        </div>
+    </div>
+    <div class="text-center nhs-blue-1 alert">
+        
+<div>
+<a class="text-reset text-decoration-none" href="/master-blog-list">GPPS Blogs</a></div>
+    </div>
+</div>
+
+
+
+        
+
+<footer class="footer mt-auto py-3 bg-white">
+    <div class="container wrapper">
+        <!-- Dynamic Links Section -->
+        <div class="row g-4">
+                <div class="col-md-6 col-lg-6">
+                    <h6 class="mb-3 p-2 border-bottom border-grey border-2 fs-16 text-primary text-black">
+                        <i class="bi bi-clipboard-check me-2"></i>The Survey
+                    </h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                            <li>
+                                <a href="/about" class="text-decoration-none">
+                                    About
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/received-survey" class="text-decoration-none">
+                                    Received a survey?
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/other-languages" class="text-decoration-none">
+                                    Languages
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/surveysandreports" class="text-decoration-none">
+                                    Past surveys
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/promote" class="text-decoration-none">
+                                    Promote the survey
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/faq" class="text-decoration-none">
+                                    FAQ
+                                </a>
+                            </li>
+                        <li><a href="javascript:;" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#feedbackModal">What do you think about the website?</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <h6 class="mb-3 p-2 border-bottom border-grey border-2 fs-16 text-primary text-black">
+                        <i class="bi bi-bar-chart-line me-2"></i>The Results
+                    </h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                            <li>
+                                <a href="/PracticeSearch" class="text-decoration-none">
+                                    Search for a practice
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/patientexperience/results#compare-practice" class="text-decoration-none">
+                                    Compare a practice
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://analysistool.gp-patient.co.uk/analysistool" class="text-decoration-none">
+                                    Analysis tool
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/latest-survey-results-materials" class="text-decoration-none">
+                                    Latest results
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/staff" class="text-decoration-none">
+                                    For GP staff
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/why-use-the-data" class="text-decoration-none">
+                                    Why use the data
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/how-do-i" class="text-decoration-none">
+                                    How Do I
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/uses-of-gpps" class="text-decoration-none">
+                                    Uses of GPPS
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+        </div>
+
+        <!-- Static Footer Content -->
+        <div class="border-top border-grey mt-4 pt-4">
+            <div class="row">
+                <div class="col-md-12 text-center text-md-start">
+                    <ul class="nav justify-content-center">
+                            <li class="nav-item">
+                                <a href="/privacy-notice" class="text-decoration-none ms-4">Privacy notice</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/sitemap" class="text-decoration-none ms-4">Sitemap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/feedback" class="text-decoration-none ms-4">Site feedback</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/contact" class="text-decoration-none ms-4">Contact us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/accessibility" class="text-decoration-none ms-4">Accessibility</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-top border-grey mt-4 pt-4">
+            <div class="row">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fs-14">
+                        This website is being administered by Ipsos, the survey provider for the GP Patient Survey
+                        © 2026 GP Patient Survey
+                    </span>
+                    <img src="/assets/images/brand-logos/nhs-logo-rgb-blue.jpg" style="width: 75px" />
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+        <div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" style="max-width: 1000px;">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="feedback-modal-scrollable-content">
+                    <div class="text-center border-bottom pb-3 mb-4 mt-2">
+                        <div class="feedback-content-padding">
+                            <h4 class="h4 text-blue feedback-title" id="feedbackLabel" tabindex="0">What do you think about the website?</h4>
+                            <p class="feedback-text" tabindex="0">Your feedback is really important to us. It tells us who is using the GP Patient Survey and allows us to improve your experience in the future.</p>
+                            <p class="mb-0 feedback-text" tabindex="0">While all the information below is helpful for us, none of the fields are mandatory.</p>
+                        </div>
+                    </div>
+                    <form class="feedback-content-padding" id="feedbackForm" novalidate>
+                        <div class="row mb-3 align-items-center">
+                            <label class="col-md-5 form-label text-dark text-small" tabindex="0">Overall, how would you rate this website?</label>
+                            <div class="col-md-3 mb-4">
+                                <div class="d-flex justify-content-center">
+                                    <div class="text-center">
+                                        <div class="rating">
+                                            <input type="radio" name="rating" value="5" id="5">
+                                            <label for="5" tabindex="0">☆</label>
+                                            <input type="radio" name="rating" value="4" id="4">
+                                            <label for="4" tabindex="0">☆</label>
+                                            <input type="radio" name="rating" value="3" id="3">
+                                            <label for="3" tabindex="0">☆</label>
+                                            <input type="radio" name="rating" value="2" id="2">
+                                            <label for="2" tabindex="0">☆</label>
+                                            <input type="radio" name="rating" value="1" id="1">
+                                            <label for="1" tabindex="0">☆</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="main_reason" class="form-label text-dark text-small" tabindex="0">What is your main reason for visiting the GP Patient Survey website?</label>
+                            <input type="text" class="form-control text-small" id="main_reason" name="MainReason" tabindex="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="improvement" class="form-label text-dark text-small" tabindex="0">How can the GP Patient Survey website be improved?</label>
+                            <input type="text" class="form-control text-small" id="improvement" name="Improve" tabindex="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="company" class="form-label text-dark text-small" tabindex="0">Your Company/Organisation:</label>
+                            <input type="text" class="form-control text-small" id="company" name="Company" tabindex="0">
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="ddRole" class="form-label text-dark text-small" tabindex="0">Your role:</label>
+                                <select class="form-select text-small" name="Role" id="ddRole" tabindex="0">
+                                    <option value="">Please select...</option>
+                                    <option value="1">Healthcare professional</option>
+                                    <option value="2">Healthcare manager</option>
+                                    <option value="3">Service commissioner</option>
+                                    <option value="4">Student/researcher</option>
+                                    <option value="5">General public</option>
+                                    <option value="6">Other (specify)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 align-self-end">
+                                <div id="RoleOther" class="d-none">
+                                    <label for="other_role" class="form-label text-dark text-small" tabindex="0">Other:</label>
+                                    <input type="text" class="form-control text-small" id="other_role" name="OtherRole" tabindex="0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="frequency" class="form-label text-dark text-small" tabindex="0">How often do you use the GP Patient Survey website?</label>
+                                <select class="form-select text-small" name="Frequency" id="frequency" tabindex="0">
+                                    <option value="">Please select...</option>
+                                    <option value="Every week">Every week</option>
+                                    <option value="2 or 3 times a month">2 or 3 times a month</option>
+                                    <option value="Around once a month">Around once a month</option>
+                                    <option value="Around once every few months">Around once every few months</option>
+                                    <option value="Less than every few months">Less than every few months</option>
+                                    <option value="First time">This is my first visit</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-check mb-2 text-small text-dark text-small">
+                            <input class="form-check-input" type="checkbox" id="cbNotify" name="NotifyCheck" tabindex="0">
+                            <label class="form-check-label" for="cbNotify" tabindex="0">
+                                Notify me of new releases of the GP Patient Survey data
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-3 text-small text-dark text-small">
+                            <input class="form-check-input" type="checkbox" id="cbRecontact" name="RecontactCheck" tabindex="0">
+                            <label class="form-check-label" for="cbRecontact" tabindex="0">
+                                Yes, I am willing to be recontacted for more questions about how I use the GP Patient Survey
+                            </label>
+                        </div>
+
+                        <div id="NameEmail" class="border p-3 rounded bg-light d-none">
+                            <div class="row g-3 align-items-center mb-0">
+                                <div class="col-md-2">
+                                    <label for="name" class="col-form-label text-small" tabindex="0">Name:</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input autocomplete="name" class="form-control text-small" id="name" name="Name" placeholder="Enter your name" type="text" tabindex="0">
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="email" class="col-form-label text-small" tabindex="0">Email:</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input autocomplete="email" class="form-control text-small" id="email" name="Email" placeholder="Enter your email" type="email" tabindex="0">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-bs-dismiss="modal" class="btn btn-link text-secondary me-auto" tabindex="0">No thanks – continue</button>
+                <button id="submitFeedbackBtn" class="btn btn-success fw-bold" tabindex="0">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/feedback.js"></script>
+
+    </div>
+    <div b-goe6xmhgsy class="scrollToTop">
+        <span b-goe6xmhgsy class="arrow"><i b-goe6xmhgsy class="ri-arrow-up-circle-fill fs-20"></i></span>
+    </div>
+    <div b-goe6xmhgsy id="responsive-overlay"></div>
+
+    <!-- Popper JS -->
+    <script src="/assets/libs/@popperjs/core/umd/popper.min.js?v=dcmHIMHhglKfn7QvWlHRqGOiejhy8J1cnRfedkuGNuM"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js?v=JDJ424DHaphTAZCH6UKdhuZNr9MC6j5HTngeLbi7vPs"></script>
+
+    <script src="/js/select2.min.js?v=K3ojeTak4bWOP8RslHWjWuS5X5-99MIcFNVtrBM7bc0"></script>
+
+    <!-- Site JS-->
+    <script src="/js/site.js?v=b8I73HgAzw556bvbLdBGWKPhUDKrGdvh7PbpumLeDD4"></script>
+
+    <script src="/js/filters.js?v=TjrkUbRzXCqbfq5pA2uzJ1FcjIKkQ_cl43_pBOU4IAo"></script>
+
+    <script src="/js/activity.js?v=gI9Kiw1dGmG5-bPMYWSt7jBcfOr9fKywukFOc4hOKDw"></script>
+
+    
+    <script src="/js/practice-search.js?v=MwHxq_h4ejhnhTCbIYOB9Iyp9u1TB2kAnm5r4PSYBlA"></script>
+
+</body>
+</html>
